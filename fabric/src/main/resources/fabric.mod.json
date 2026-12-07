@@ -3,12 +3,12 @@
   "id": "biomeborders",
   "version": "${version}",
   "name": "Biome Borders",
-  "description": "Подсвечивает границы биомов неоновыми лентами по рельефу (F9), 3D-режим сеткой биомов 4×4×4 (F7), плавная надпись с названием биома при входе в него.",
+  "description": "Biome Borders shows biome borders right in the world as soft neon ribbons, following the terrain block by block. When you enter a new biome, its name appears at the top of the screen.",
   "authors": [
     "EnotikSergo"
   ],
   "contact": {
-    "sources": "https://github.com/EnotikSergo/biome-borders"
+    "sources": "https://github.com/EnotikSergo/BiomeBorder"
   },
   "license": "MIT",
   "environment": "client",
