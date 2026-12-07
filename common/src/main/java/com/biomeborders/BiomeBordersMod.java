@@ -25,15 +25,15 @@ public final class BiomeBordersMod {
     public static void toggle(Minecraft client) {
         enabled = !enabled;
         message(client, enabled
-                ? Component.literal("Границы биомов показаны").withStyle(ChatFormatting.GREEN)
-                : Component.literal("Границы биомов скрыты").withStyle(ChatFormatting.RED));
+                ? Component.literal("Biome Borders shows").withStyle(ChatFormatting.GREEN)
+                : Component.literal("Biome Borders hide").withStyle(ChatFormatting.RED));
     }
 
     public static void toggleFull3d(Minecraft client) {
         full3d = !full3d;
         message(client, full3d
-                ? Component.literal("Полный 3D-режим включён").withStyle(ChatFormatting.AQUA)
-                : Component.literal("Полный 3D-режим выключен").withStyle(ChatFormatting.GRAY));
+                ? Component.literal("Full 3D mode ON").withStyle(ChatFormatting.AQUA)
+                : Component.literal("Full 3D mode OFF").withStyle(ChatFormatting.GRAY));
     }
 
     private static void message(Minecraft client, Component text) {
