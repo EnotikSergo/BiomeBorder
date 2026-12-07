@@ -1,0 +1,38 @@
+plugins {
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT" apply false
+    id("net.neoforged.moddev") version "2.0.149" apply false
+}
+
+def versionFile = rootProject.file("versions/${project.mc_version}.properties")
+if (!versionFile.exists()) {
+    throw new GradleException("Unsupported mc_version=${project.mc_version}: no ${versionFile.name} in versions/")
+}
+def mcProps = new Properties()
+versionFile.withInputStream { mcProps.load(it) }
+
+allprojects {
+    mcProps.each { k, v -> ext.set(k as String, v as String) }
+
+    version = "${project.mod_version}+${project.minecraft_version}"
+    group   = project.mod_group
+
+    apply plugin: "java"
+
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(project.java_version as int) }
+        withSourcesJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = "UTF-8"
+        options.release  = project.java_version as int
+    }
+}
+
+subprojects {
+    repositories {
+        maven { url = "https://maven.fabricmc.net/" }
+        maven { url = "https://maven.neoforged.net/releases" }
+        mavenCentral()
+    }
+}

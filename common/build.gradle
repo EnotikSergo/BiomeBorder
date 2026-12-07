@@ -1,0 +1,9 @@
+plugins {
+    id("net.fabricmc.fabric-loom")
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${minecraft_version}")
+}
+
+tasks.jar { enabled = false }

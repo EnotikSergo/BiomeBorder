@@ -1,0 +1,59 @@
+plugins {
+    id("net.neoforged.moddev")
+}
+
+base {
+    archivesName = rootProject.name
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir(rootProject.file("common/src/main/java"))
+        }
+        resources {
+            srcDir(rootProject.file("common/src/main/resources"))
+        }
+    }
+}
+
+neoForge {
+    version = neoforge_version
+
+    runs {
+        client {
+            client()
+            systemProperty("forge.logging.markers", "REGISTRIES")
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.withType(ProcessResources).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    def props = [
+            mod_id                 : project.mod_id,
+            mod_version            : project.mod_version,
+            mod_name               : project.mod_name,
+            mod_license            : project.mod_license,
+            neoforge_version       : neoforge_version,
+            minecraft_version_range: minecraft_version_range,
+    ]
+    inputs.properties(props)
+    filesMatching(["META-INF/neoforge.mods.toml"]) {
+        expand(props)
+    }
+}
+
+jar {
+    archiveClassifier = "neoforge"
+    manifest {
+        attributes(["Implementation-Version": project.mod_version])
+    }
+    from(rootProject.file("LICENSE")) { rename { "${it}_${project.mod_id}" } }
+}

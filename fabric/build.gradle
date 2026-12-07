@@ -1,0 +1,56 @@
+plugins {
+    id("net.fabricmc.fabric-loom")
+}
+
+base {
+    archivesName = rootProject.name
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir(rootProject.file("common/src/main/java"))
+        }
+        resources {
+            srcDir(rootProject.file("common/src/main/resources"))
+        }
+    }
+}
+
+loom {
+    runs {
+        client {
+            client()
+            setConfigName("Fabric Client")
+            ideConfigGenerated(true)
+            runDir("run")
+        }
+    }
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${minecraft_version}")
+    implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    def props = [
+            "version"              : project.mod_version,
+            "minecraft_version"    : minecraft_version,
+            "fabric_loader_version": fabric_loader_version,
+            "java_version"         : project.java_version,
+    ]
+    inputs.properties(props)
+
+    filesMatching("fabric.mod.json") {
+        expand(props)
+    }
+}
+
+jar {
+    archiveClassifier = "fabric"
+    from(rootProject.file("LICENSE")) { rename { "${it}_${project.mod_id}" } }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "biomeborders",
+  "version": "${version}",
+  "name": "Biome Borders",
+  "description": "Подсвечивает границы биомов неоновыми лентами по рельефу (F9), 3D-режим сеткой биомов 4×4×4 (F7), плавная надпись с названием биома при входе в него.",
+  "authors": [
+    "EnotikSergo"
+  ],
+  "contact": {
+    "sources": "https://github.com/EnotikSergo/biome-borders"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.biomeborders.fabric.client.BiomeBordersClientFabric"
+    ]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}"
+  }
+}
