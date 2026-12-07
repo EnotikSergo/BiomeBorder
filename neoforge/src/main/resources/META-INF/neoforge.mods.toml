@@ -8,8 +8,7 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "EnotikSergo"
 description = '''
-Подсвечивает границы биомов неоновыми лентами по рельефу, показывает название биома при входе в него.
-F9 — включить / выключить отображение, F7 — 3D-режим сеткой биомов 4×4×4.
+Biome Borders shows biome borders right in the world as soft neon ribbons, following the terrain block by block. When you enter a new biome, its name appears at the top of the screen.
 '''
 
 [[dependencies.${mod_id}]]
