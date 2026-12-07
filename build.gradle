@@ -36,3 +36,39 @@ subprojects {
         mavenCentral()
     }
 }
+
+def supportedVersions = rootProject.file("versions").listFiles()
+        .findAll { it.name.endsWith(".properties") }
+        .collect { it.name - ".properties" }
+        .sort()
+
+tasks.named("jar") { enabled = false }
+tasks.named("sourcesJar") { enabled = false }
+
+def versionBuilds = []
+supportedVersions.each { mc ->
+    def task = tasks.register("build_${mc.replace('.', '_')}", GradleBuild) {
+        group = "build"
+        description = "Builds Fabric and NeoForge jars for Minecraft ${mc}"
+        dir = rootProject.projectDir
+        buildName = "biome-borders-${mc}"
+        tasks = ["build"]
+        startParameter.projectProperties = [mc_version: mc]
+    }
+    if (!versionBuilds.isEmpty()) {
+        def previous = versionBuilds.last()
+        task.configure { mustRunAfter(previous) }
+    }
+    versionBuilds << task
+}
+
+tasks.register("buildAll", Copy) {
+    group = "build"
+    description = "Builds jars for every Minecraft version in versions/ and collects them in build/libs"
+    dependsOn(versionBuilds)
+    supportedVersions.each { mc ->
+        from(rootProject.file("fabric/build/libs")) { include("*+${mc}-fabric.jar") }
+        from(rootProject.file("neoforge/build/libs")) { include("*+${mc}-neoforge.jar") }
+    }
+    into(rootProject.layout.buildDirectory.dir("libs"))
+}
